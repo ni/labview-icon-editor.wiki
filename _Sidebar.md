@@ -1,4 +1,5 @@
 # Editing guide
+Because the icon editor is part of the LabVIEW development environment, you need to make changes to installed files before editing this project. There is an manual process, and an automated process made following it for ease of use.
 
 [Introduction](https://github.com/ni/labview-icon-editor/wiki/editing-guide-introduction)
 
