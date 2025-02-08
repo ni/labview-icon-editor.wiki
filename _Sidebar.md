@@ -3,7 +3,7 @@ Because the icon editor is part of the LabVIEW development environment, you need
 
 Reverting changes from dev environment or setting them can be made manually, or automated if you need to to this frequently for unit tests.
 
-[Setting a development environment](https://github.com/ni/labview-icon-editor/wiki/distribution-guide-manual-process)
+[Setting your development environment](https://github.com/ni/labview-icon-editor/wiki/distribution-guide-manual-process)
 
 [Automating setting a development environment](https://github.com/ni/labview-icon-editor/wiki/distribution-automated-process)
 
