@@ -20,3 +20,5 @@ Describes how to distribute your copy of the icon editor
 * [How to build remotely using GitHub actions](https://github.com/ni/open-source/wiki/github-actions)
 
 * [FAQ](https://github.com/ni/open-source/wiki/ci-cd-faq)
+
+***
