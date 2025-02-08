@@ -1,7 +1,7 @@
 # Editing guide
-Because the icon editor is part of the LabVIEW development environment, you need to make changes to installed files before editing this project. 
+Because the icon editor is part of the LabVIEW development environment, you need to make changes to installed files in order to set your system into a state we will refer to as a "dev environment".
 
-This means making changes to your copy of LabVIEW to be able to have a "development environment".
+Reverting changes from dev environment or setting them can be made manually, or automated if you need to to this frequently for unit tests.
 
 [Setting a development environment](https://github.com/ni/labview-icon-editor/wiki/distribution-guide-manual-process)
 
