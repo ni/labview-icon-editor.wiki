@@ -10,9 +10,9 @@ There is a manual process to set a dev environment, as well as a Powershell base
 # Distribution Guide
 Describes how to distribute your copy of the icon editor
 
-[Manual process](https://github.com/ni/labview-icon-editor/wiki/distribute-manually)
+[Manual build process](https://github.com/ni/labview-icon-editor/wiki/build-manually)
 
-[Automated via Powershell/G-CLI](https://github.com/ni/labview-icon-editor/wiki/distribute-using-powershell-gcli)
+[Automated build process](https://github.com/ni/labview-icon-editor/wiki/build-using-powershell-gcli)
 
 # CI/CD
 
