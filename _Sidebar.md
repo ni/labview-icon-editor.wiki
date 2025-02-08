@@ -3,7 +3,7 @@ Because the icon editor is part of the LabVIEW development environment, you need
 
 There is a manual process to set a dev environment, as well as a Powershell based solution used to quickly switch a system between the dev environment and its original state.
 
-[How to Set a dev environment](https://github.com/ni/labview-icon-editor/wiki/setting-dev-environment)
+[How to set a dev environment](https://github.com/ni/labview-icon-editor/wiki/setting-dev-environment)
 
 [How to automate setting a dev environment via Powershell](https://github.com/ni/labview-icon-editor/wiki/automated-dev-environment)
 
