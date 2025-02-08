@@ -1,1 +1,2 @@
-### Editing guide
+# Editing guide
+## Introduction
