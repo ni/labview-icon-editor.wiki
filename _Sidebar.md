@@ -1,11 +1,6 @@
 # Step-by-step collaboration process
 
-1.  [Select a GitHub issue](https://github.com/ni/open-source/wiki/selecting-a-github-issue)
-2.  [Checkout the feature branch](https://github.com/ni/open-source/wiki/checkout-feature-branch) 
-3.  [Run the CI/CD layer locally](https://github.com/ni/open-source/wiki/run-ci-cd-layer-locally) 
-4.  [Work on the source code](https://github.com/ni/open-source/wiki/work-on-the-source) 
-5.  [Submit pull request](https://github.com/ni/open-source/wiki/pull-request-submission)
-6.  [Solve any review comments](https://github.com/ni/open-source/wiki/pull-request-review-process) 
+See [ni/opensource/wiki](https://github.com/ni/open-source/wiki)
 
 ***
 
