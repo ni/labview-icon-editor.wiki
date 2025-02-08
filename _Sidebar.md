@@ -15,8 +15,9 @@ Describes how to distribute your copy of the icon editor
 [Automated via Powershell/G-CLI](https://github.com/ni/labview-icon-editor/wiki/distribute-using-powershell-gcli)
 
 # CI/CD
+
+[Build locally using Powershell] (https://github.com/ni/open-source/wiki/github-actions)
+
+[Build remotely using GitHub actions] (https://github.com/ni/open-source/wiki/github-actions)
+
 [FAQ](https://github.com/ni/open-source/wiki/ci-cd-faq)
-
-[Powershell](https://github.com/ni/open-source/wiki/powershell)
-
-[GitHub actions](https://github.com/ni/open-source/wiki/github-actions)
