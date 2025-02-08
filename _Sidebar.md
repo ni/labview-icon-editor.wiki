@@ -8,6 +8,7 @@ Reverting changes from dev environment or setting them can be made manually, or 
 [Automating setting a development environment](https://github.com/ni/labview-icon-editor/wiki/distribution-automated-process)
 
 # Distribution Guide
+Complete the following steps to distribute your custom icon editor to another machine.
 
 [Distribute copies of your own icon editor!](https://github.com/ni/labview-icon-editor/wiki/distribution-guide-introduction)
 
