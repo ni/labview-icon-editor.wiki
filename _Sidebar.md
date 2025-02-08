@@ -4,16 +4,6 @@ See [ni/opensource/wiki](https://github.com/ni/open-source/wiki)
 
 ***
 
-# Collaboration process additional information
-
-* [Lifecycle of a community driven feature](https://github.com/ni/open-source/wiki/community-driven-feature-lifecycle) 
-* [How we use labels](https://github.com/ni/open-source/wiki/how-we-use-labels) 
-* [Issues open for collaboration](https://github.com/ni/open-source/wiki/issues-open-for-collaboration)
-* [Multiple developers collaborating on the same issue](https://github.com/ni/open-source/wiki/multiple-developer-same-issue-scenario)
-* [Single developer working on an issue](https://github.com/ni/open-source/wiki/multiple-developer-same-issue-scenario)
-
-***
-
 # Editing guide
 
 * [How to set a dev environment](https://github.com/ni/labview-icon-editor/wiki/setting-dev-environment)
