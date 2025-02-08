@@ -1,10 +1,10 @@
-Before following this process, create a backup of the following files and folder:
-   - \<LabVIEW\>\\resource\\plugins\\lv_icon.lvlibp 
-   - \<LabVIEW\>\\vi.lib\\LabVIEW Icon API\\*
-
-After cloning the repo into a development location, and applying the dependencies located on *Tooling\deployment\Dependencies.vipc* to LabVIEW 2021 32 and 64 bits, follow this process to use the automation layer.
-
-1. Open Powershell in *Admin* mode and navigate to *.pipeline\scripts* from your github repo.
-2. Modify the following command to point to your github repo and run it: *.\DevelopmentMode.ps1 -RelativePath "C:\labview-icon-editor"*
+Complete the following steps to edit this project:
+1. Clone this repo into a development location (e.g., C:\dev).
+2. Run __Tooling\Prepare LV to Use Icon Editor Source.vi__.
+This will perform the following steps, which you can alternatively perform manually:
+   * Delete \<LabVIEW\>\\resource\\plugins\\lv_icon.lvlipb
+   * Delete \<LabVIEW\>\\vi.lib\\LabVIEW Icon API
+   * Set LocalHost.LibraryPaths in your labview.ini file to the location of this project. For example:*
+       *   LocalHost.LibraryPaths="C:\\dev\\labview-icon-editor"
 3. Open lv_icon_editor.lvproj in LabVIEW.
 4. The top-level VI is in the Project Explorer at __My Computer &#x00BB; resource/plugins &#x00BB; lv_icon.lvlib &#x00BB; lv_icon.vi__.
