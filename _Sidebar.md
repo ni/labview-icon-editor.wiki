@@ -1,22 +1,19 @@
 # Editing guide
-Because the icon editor is part of the LabVIEW development environment, you need to make changes to installed files in order to set your system into a state we will refer to as a "dev environment".
+Because the icon editor is part of the LabVIEW development environment, you need to make changes to installed files in order to set your system into a development state we will refer to as a "dev environment".
 
-Reverting changes from dev environment or setting them can be made manually, or automated if you need to to this frequently for unit tests.
+Reverting changes from dev environment or setting them can be made manually, or automated.
 
-[Setting your development environment](https://github.com/ni/labview-icon-editor/wiki/distribution-guide-manual-process)
+[Setting a dev environment](https://github.com/ni/labview-icon-editor/wiki/setting-dev-environment)
 
-[Automating setting a development environment](https://github.com/ni/labview-icon-editor/wiki/distribution-automated-process)
+[Automating setting a dev environment](https://github.com/ni/labview-icon-editor/wiki/automated-dev-environment)
 
 # Distribution Guide
-Complete the following steps to distribute your custom icon editor to another machine.
+Describes how to distribute your copy of the icon editor
 
-[Distribute copies of your own icon editor!](https://github.com/ni/labview-icon-editor/wiki/distribution-guide-introduction)
-
-[Manually setting a dev environment](https://github.com/ni/labview-icon-editor/wiki/distribution-guide-manual-process)
-
-[Using automation to set a dev environment](https://github.com/ni/labview-icon-editor/wiki/distribution-automated-process)
+[Build a VI Package](https://github.com/ni/labview-icon-editor/wiki/distribute-using-vipm)
 
 # CI/CD
+[FAQ](https://github.com/ni/open-source/wiki/ci-cd-faq)
 
 [Powershell](https://github.com/ni/open-source/wiki/powershell)
 
