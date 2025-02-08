@@ -20,8 +20,3 @@ Describes how to distribute your copy of the icon editor
 [Powershell](https://github.com/ni/open-source/wiki/powershell)
 
 [GitHub actions](https://github.com/ni/open-source/wiki/github-actions)
-
-# Process for contributors
-Describes the guidelines, governing structure, and gatekeeper process that will regulate contributions made into the next release of LabVIEW.
-
-[FAQ](https://github.com/ni/open-source/wiki/how-can-i-contribute)
