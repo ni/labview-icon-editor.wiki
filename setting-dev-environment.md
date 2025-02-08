@@ -1,4 +1,4 @@
-Complete the following steps to edit this project:
+Complete the following steps:
 1. Clone this repo into a development location (e.g., C:\dev).
 2. Run __Tooling\Prepare LV to Use Icon Editor Source.vi__.
 This will perform the following steps, which you can alternatively perform manually:
