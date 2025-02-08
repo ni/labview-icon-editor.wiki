@@ -5,7 +5,7 @@ There is a manual process to set a dev environment, as well as a Powershell base
 
 [How to set a dev environment](https://github.com/ni/labview-icon-editor/wiki/setting-dev-environment)
 
-[How to automate setting a dev environment via Powershell](https://github.com/ni/labview-icon-editor/wiki/automated-dev-environment)
+[How to automate setting a dev environment via Powershell](https://github.com/ni/labview-icon-editor/wiki/using-powershell-to-set-dev-environment)
 
 # Distribution Guide
 Describes how to distribute your copy of the icon editor
