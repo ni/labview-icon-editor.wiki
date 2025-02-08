@@ -12,11 +12,9 @@ Describes how to distribute your copy of the icon editor
 
 [Manual build process](https://github.com/ni/labview-icon-editor/wiki/build-manually)
 
-[Automated build process](https://github.com/ni/labview-icon-editor/wiki/build-using-powershell-gcli)
+[Automated test/build process via Powershell](https://github.com/ni/labview-icon-editor/wiki/build-using-powershell-gcli)
 
 # CI/CD
-
-[How to build locally using Powershell](https://github.com/ni/open-source/wiki/github-actions)
 
 [How to build remotely using GitHub actions](https://github.com/ni/open-source/wiki/github-actions)
 
