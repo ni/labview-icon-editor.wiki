@@ -6,13 +6,17 @@
 
 [Automated process](https://github.com/ni/labview-icon-editor/wiki/editing-guide-automated-process)
 
+[Manually setting a dev environment](https://github.com/ni/labview-icon-editor/wiki/distribution-guide-manual-process)
+
+[Using automation to set a dev environment](https://github.com/ni/labview-icon-editor/wiki/distribution-automated-process)
+
 # Distribution Guide
 
-[Introduction](https://github.com/ni/labview-icon-editor/wiki/distribution-guide-introduction)
+[Distribute copies of your own icon editor!](https://github.com/ni/labview-icon-editor/wiki/distribution-guide-introduction)
 
-[Manual process](https://github.com/ni/labview-icon-editor/wiki/distribution-guide-manual-process)
+[Manually setting a dev environment](https://github.com/ni/labview-icon-editor/wiki/distribution-guide-manual-process)
 
-[Automated process](https://github.com/ni/labview-icon-editor/wiki/distribution-automated-process)
+[Using automation to set a dev environment](https://github.com/ni/labview-icon-editor/wiki/distribution-automated-process)
 
 # CI/CD
 
