@@ -3,9 +3,9 @@ Because the icon editor is part of the LabVIEW development environment, you need
 
 Reverting changes from dev environment or setting them can be made manually, or automated.
 
-[Setting a dev environment](https://github.com/ni/labview-icon-editor/wiki/setting-dev-environment)
+[How to Set a dev environment](https://github.com/ni/labview-icon-editor/wiki/setting-dev-environment)
 
-[Automated via Powershell/G-CLI)](https://github.com/ni/labview-icon-editor/wiki/automated-dev-environment)
+[How to automate setting a dev environment via Powershell](https://github.com/ni/labview-icon-editor/wiki/automated-dev-environment)
 
 # Distribution Guide
 Describes how to distribute your copy of the icon editor
