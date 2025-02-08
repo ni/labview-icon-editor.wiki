@@ -16,8 +16,8 @@ Describes how to distribute your copy of the icon editor
 
 # CI/CD
 
-[Build locally using Powershell] (https://github.com/ni/open-source/wiki/github-actions)
+[How to build locally using Powershell](https://github.com/ni/open-source/wiki/github-actions)
 
-[Build remotely using GitHub actions] (https://github.com/ni/open-source/wiki/github-actions)
+[How to build remotely using GitHub actions](https://github.com/ni/open-source/wiki/github-actions)
 
 [FAQ](https://github.com/ni/open-source/wiki/ci-cd-faq)
