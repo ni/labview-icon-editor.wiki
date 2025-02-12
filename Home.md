@@ -1,25 +1,30 @@
-Welcome to the NI LabVIEW Icon Editor Wiki
+1. <a href="#what">What is the Open-Source Icon Editor?</a>
+1. <a href="#purpose">What Is It For?</a>
+1. <a href="#problem">What Problem Does It Solve?</a>
+1. <a href="#installuninstall">How To Install/Uninstall?</a>
+1. <a href="#createyourown">How To Create And Distribute Your Own Icon Editor?</a>
+1. <a href="#contribute">How To Contribute To NI's LabVIEW Icon Editor?</a>
 
-# Installation
-* [Installation instructions](https://github.com/ni/labview-icon-editor/wiki/installation/installation-instructions)
+<a name="what" />
 
-### Editing guide
-* [Development environment](https://github.com/ni/labview-icon-editor/wiki/development-environment-guide)
-* [How to set a development environment](https://github.com/ni/labview-icon-editor/wiki/howto-set-development-environment)
+## What is the Open-Source Icon Editor?
 
-### Distribution guide
-* [Manual distribution instructions](https://github.com/ni/labview-icon-editor/wiki/Manual-distribution-examples)
+<a name="purpose" />
 
-### Powershell automation
-* [Scripts for enabling a development environment on a runner](https://github.com/ni/labview-icon-editor/wiki/Automate-development-environment-on-runner)
-* [Test and build the Icon Editor VI Package](https://github.com/ni/labview-icon-editor/wiki/powershell-test-and-build-icon-editor)
+## What Is It For?
 
-### GitHub Actions
-* [Test and build the Icon Editor VI Package](https://github.com/ni/labview-icon-editor/wiki/GitHub-action-test-and-build-icon-editor)
+<a name="problem" />
 
-### How to contribute?
-* [Introduction](https://github.com/ni/labview-icon-editor/wiki/Contribution-process-introduction)
-* [Contribution guidelines](https://github.com/ni/labview-icon-editor/wiki/Contribution-guidelines)
-* [Review process](https://github.com/ni/labview-icon-editor/wiki/Review-process)
+## What Problem Does It Solve?
 
+<a name="installuninstall" />
 
+## How To Install/Uninstall?
+
+<a name="createyourown" />
+
+## How To Create And Distribute Your Own Icon Editor?
+
+<a name="contribute" />
+
+## How To Contribute To NI's LabVIEW Icon Editor?
