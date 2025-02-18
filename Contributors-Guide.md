@@ -58,10 +58,10 @@ While you have the feature branch from your fork checked out, create a new branc
 Below are the 2 checks that ensures that your version of the source can be built and tested and are the same ones that NI will perform on their infrastructure in order to approve your pull request once you are done.
 
 ### 3.1 Build the project
-Set your system into [development mode]() and build the project. 
+Configure your system in order to be able to [edit the source](https://github.com/ni/labview-icon-editor#manual-process), and build the project. 
 
 ### 3.2 Run unit tests
-With your system on development mode, [run the unit tests]() and ensure they are passing
+In progress
 
 ## 4 - Finish the feature
 
