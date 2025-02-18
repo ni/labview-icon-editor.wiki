@@ -9,7 +9,6 @@
 ## Introduction
 In progress
 
-
 <a name="contributionrequirements" />
 
 ## Contribution requirements
@@ -17,7 +16,7 @@ In progress
 <a name="contributionprocess" />
 
 ## Contribution process
-In progress
+
 Steps below outline the step-by- step process to contribute to the icon editor. 
 
 ## 1 - Get assigned to the feature or bugfix you want to work on
@@ -67,13 +66,13 @@ With your system on development mode, [run the unit tests]() and ensure they are
 
 Now that you have your unique branch with the feature branch being the working parent, a system in [development mode](), and passing unit tests, you can start your work with the confidence that you are on the right track and wont get problems further down the road.
 
-### 5 - Submit a pull request
+## 5 - Submit a pull request
 
 Create a pull request
 
 <a name="reviewprocess" />
 
-## Review process
+## 6 - Get reviewed by collaborators and NI
 in progress
 
 <a name="contributionpracticalexample" />
