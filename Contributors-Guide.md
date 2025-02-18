@@ -1,23 +1,23 @@
 1. <a href="#intro">Introduction</a>
 1. <a href="#contributionrequirements">Contribution requirements</a>
 1. <a href="#contributionprocess">Contribution process</a>
-1. <a href="#reviewnprocess">Review process</a>
+1. <a href="#reviewprocess">Review process</a>
 1. <a href="#contributionpracticalexample">Contribution practical examples</a>
 
 <a name="intro" />
 
 ## Introduction
-
+In progress
 
 
 <a name="contributionrequirements" />
 
 ## Contribution requirements
-
+In progress
 <a name="contributionprocess" />
 
 ## Contribution process
-
+In progress
 Steps below outline the step-by- step process to contribute to the icon editor. 
 
 ## 1 - Get assigned to the feature or bugfix you want to work on
@@ -71,7 +71,12 @@ Now that you have your unique branch with the feature branch being the working p
 
 Create a pull request
 
+<a name="reviewprocess" />
+
+## Review process
+in progress
+
 <a name="contributionpracticalexample" />
 
 ## Contribution practical examples
-
+in progress
