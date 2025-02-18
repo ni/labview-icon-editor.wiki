@@ -12,7 +12,8 @@ In progress
 <a name="contributionrequirements" />
 
 ## Contribution requirements
-In progress
+A signed Contributors License Agreement is necessary in order to accept pull requests from contributors. See the following link on information on contributors license agreements. NI will reach out to individual contributors when they submit a pull request.
+
 <a name="contributionprocess" />
 
 ## Contribution process
