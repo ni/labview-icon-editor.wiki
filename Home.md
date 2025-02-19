@@ -1,15 +1,15 @@
-1. <a href="#what">What is the Open-Source Icon Editor?</a>
+1. <a href="#introduction">Introduction</a>
 1. <a href="#whytheiconeditor">Why The Icon Editor?</a>
 1. <a href="#problem">What Problem Does It Solve?</a>
 1. <a href="#installuninstall">How To Install/Uninstall?</a>
 1. <a href="#createyourown">How To Create And Distribute Your Own Icon Editor?</a>
 1. <a href="#contribute">How To Contribute To NI's LabVIEW Icon Editor?</a>
 
-<a name="what" />
+<a name="introduction" />
 
-## What is the Open-Source Icon Editor?
+## Introduction
 
-NI is piloting a program to include dev work from the LabVIEW community by first open sourcing the Icon Editor, the content of the main branch on this repo will be used to build the icon editor for all new LabVIEW releases (tentative starting 25Q3). 
+The open source VI icon editor replaces the version of the icon editor that shipped with LabVIEW, with one that is currently maintained by both NI and the community.
 
 <a name="whytheiconeditor" />
 
@@ -21,9 +21,7 @@ The main reason to start with the Icon Editor its because it is a VI based compo
 
 ## What Problem Does It Solve?
 
-Most successful software products are open sourced (e.g. .net, tensorflow, react, etc), which have created a new industry standard that tells us that open sourcing portions of a product makes it more competitive. 
-
-LabVIEW needs to remain competitive, and for that we need to follow industry best practices such as the one from above.
+Shorten the timeframe for bugfixes and enhancements for the next shipping version of LabVIEW.
 
 <a name="installuninstall" />
 
