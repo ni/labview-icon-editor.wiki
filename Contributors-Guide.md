@@ -73,8 +73,45 @@ Create a pull request
 
 <a name="reviewprocess" />
 
-## 6 - Get reviewed by collaborators and NI
-in progress
+## 6 - Pull request review process
+The review process has 2 parts or "gates". The first gate is the "Feature Gate", which runs only the unit tests that were available at the time that the feature branch was created, plus any new unit tests that want to be introduced. The second gate is the "Develop Gate", which will run the latest unit tests from the develop branch plus any new unit tests that you may have introduced.
+
+## 6.1  Feature Gate
+The feature gate is the gate that your pull request would need to pass to be merged into NIs feature branch.
+
+### Check #1 : *Signed CLA*
+Ensures that the contributor(s) have a signed CLA. If not, NI will reach out to have this sorted out in order to continue to the next gate.
+
+### Check #2 : *Run unit tests on 32 and 64-bit LabVIEW 2021* (done on NI agent, using latest from forked feature branch)
+Runs a series of PowerShell scripts using G-CLI that execute the unit tests contained on the unit tests folder. If you have a unit test you want to add, add it to this folder. *Note: If someone else introduced a unit test into develop, this unit test will not be executed at this check.*
+
+### Check #3 : *Build PPL for 32 and 64 bits on LabVIEW 2021* (done on NI agent, using latest from forked feature branch)
+Runs a series of PowerShell scripts using G-CLI that applies the VIPC, set the LabVIEW token, and build the ppl. This for both 32 and 64 bit versions.
+
+### Check #4 : *Build VI Package* (done on NI agent, using latest from forked feature branch)
+Runs a series of PowerShell scripts using G-CLI that builds a VI Package
+
+### Check #5 : *Approver #1*
+Once check #4 is completed, an approver will be assigned by NI. After resolving any review comments from the NI-assigned approver, this check will be considered passed, and this would move you to the develop gate.
+
+## 6.2  Develop Gate
+The  difference between this gate and the feature gate, is that this gate may have unit tests from other contributors that have not been executed on the code from this pull request. 
+
+If any of the new unit tests fail, your pull request will be stopped at this gate. In order to avoid this, it is recommended to synch your fork so you have the latest unit tests from develop, merge develop into your feature branch, and running the unit tests locally before submitting a pull request. This is considered to be an edge case, but it can happen.
+
+### Check #6 : *Run unit tests on 32 and 64-bit LabVIEW 2021* (using latest from NI develop branch)
+Runs a series of PowerShell scripts using G-CLI that execute the unit tests contained on the unit tests folder.
+
+### Check #7 : *Build PPL for 32 and 64 bits on LabVIEW 2021* (using latest from NI develop branch)
+Runs a series of PowerShell scripts using G-CLI that applies the VIPC, set the LabVIEW token, and build the ppl. This for both 32 and 64 bit versions of LabVIEW 2021.
+
+### Check #8 : *Build VI Package* (using latest from NI develop branch)
+Runs a series of PowerShell scripts using G-CLI that builds a VI Package
+
+### Check #9 : *Approver #2*
+Once check #8 is completed, an approver will be assigned by NI. After resolving any review comments from the NI-assigned approver, this check will be considered passed, and NI will merge the code into develop.
+
+After the code is merged by NI into develop, a VI Package is posted on the artifacts section with the new changes.
 
 <a name="contributionpracticalexample" />
 
