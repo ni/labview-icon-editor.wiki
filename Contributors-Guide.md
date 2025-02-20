@@ -12,7 +12,7 @@ In progress
 <a name="contributionrequirements" />
 
 ## Contribution requirements
-A signed Contributors License Agreement is necessary in order to accept pull requests from contributors. See the following link on information on contributors license agreements. NI will reach out to individual contributors when they submit a pull request.
+A signed Contributors License Agreement is necessary in order to accept pull requests from contributors. See the [following link](https://cla.developers.google.com/about/google-individual) on information on Contributors License Agreements. NI will reach out to individual contributors when they submit a pull request.
 
 <a name="contributionprocess" />
 
@@ -57,11 +57,13 @@ While you have the feature branch from your fork checked out, create a new branc
 ## 3 - Ensure project can be built and tested
 Below are the 2 checks that ensures that your version of the source can be built and tested and are the same ones that NI will perform on their infrastructure in order to approve your pull request once you are done.
 
-### 3.1 Build the project
-Configure your system in order to be able to [edit the source](https://github.com/ni/labview-icon-editor#manual-process), and build the project. 
+### 3.1 Build the icon editor
+Configure your system in order to be able to [edit the source](https://github.com/ni/labview-icon-editor#manual-process), and build the icon editor. 
+
+
 
 ### 3.2 Run unit tests
-In progress
+Run the unit tests by executing *Tooling/Run all tests.vi*, or by execu
 
 ## 4 - Finish the feature
 
