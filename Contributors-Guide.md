@@ -54,52 +54,36 @@ On your git client, right click the feature branch,  and select **"push *feature
 
 While you have the feature branch from your fork checked out, create a new branch. Add a suffix with your name on it. (e.g. if feature branch is **origin/feature/12-cleanup-actor-vi**, and your name is **Robert**, then your branch would be **origin/feature/12-cleanup-actor-vi-robert**)
 
-## 3 - Ensure project can be built and tested
-Below are the 2 checks that ensures that your version of the source can be built and tested and are the same ones that NI will perform on their infrastructure in order to approve your pull request once you are done.
+## 3 - Build baseline VI Package
 
-Configure your system in order to be able to [edit the source](https://github.com/ni/labview-icon-editor#manual-process).
+First step before modifying the icon editor source, is to ensure that your system is on a state that it can perform the tasks of running the unit tests, building 32 and 64 bit packed libraries, and building a VI Package with custom actions that would remove the localhosts.librarypaths token from the LabVIEW INI file to ensure it can be used without conflicting with the source after installing it.
 
-There are powershell scripts that automate portions of this process, make sure that you install the latest G-CLI from VIPM, and apply run the following powershell script to install the dependencies necessary for the automation layer:
+Since the process is long and prone to human error after having to repeat it multiple times, we are now using Powershell scripts to automate the order of operations. Ensure that you have opened LabVIEW at least once, on both 32 and 64-bit.
 
-   ```bach
-.\Applyvipc.ps1 -MinimumSupportedLVVersion "2021" -SupportedBitness "64" -RelativePath "C:\labview-icon-editor" -VIPCPath "Tooling\deployment\Dependencies.vipc" -VIP_LVVersion "2021"
-   ```
+The way we test new features on the icon editor is directly on the IDE by installing other versions and reporting bugs to the version numbers, so it is necessary for every developer to have their feature branch on a state where it can build a VI package.
 
-After applying the dependencies, you can use the following powershell script to configure your system to edit the source
+Follow these steps to ensure your system is ready to edit the source
 
-   ```bach
-   .\Set_Development_Mode.ps1 -RelativePath "C:\labview-icon-editor"
-   ```
+Step 1: Apply dependencies
 
-   Script from below will revert development mode if you ever need it:
+- Open VIPM, switch to 2021 32-bit and apply \Tooling\deployment\dependencies.vipc
+- Switch VIPM to LabVIEW 2021 64-bit and apply the VIPC again
 
-   ```bach
-   .\RevertDevelopmentMode.ps1 -RelativePath "C:\labview-icon-editor"
-   ```
+Step 2: Disable security warnings for "Run When Opened" VIs
 
-### 3.1 Run unit tests
-Run the unit tests manually by executing *Tooling/Run all tests.vi*
+The alternative to this step is to wait for the popup to occurr, and acknowledge it, this way it gets added to the list of "allowed" VIs. Although this would require you to manually acknowledge the process initially, which takes around 1.5 hours.
 
-If you want to do it automated, run the following powershell script after inspecting it:
+In order to disable the warning, enable the following option on both 32 and 64-bit LV2021: 
 
-   ```bach
-   .\RunUnitTests.ps1 -MinimumSupportedLVVersion "2021" -SupportedBitness "64" -RelativePath "C:\labview-icon-editor"
-   ```
+Tools/Options/Security/Run VI without warning 
 
-### 3.2 Build the icon editor PPL
-Run the icon editor build specification manually, or run the following PowerShell script:
+Step 3: Open latest pwsh (Powershell), and navigate to 
 
-   ```bach
-.\Build_lvlibp.ps1 -MinimumSupportedLVVersion "2021" -SupportedBitness "64" -RelativePath "C:\labview-icon-editor"
-   ```
-
-### NOTE: Setting system into dev mode, running unit tests, building the PPL, and packaging it can be done with this single script:
+\labview-icon-editor\pipeline\scripts\
 
    ```bach
 .\Build.ps1 -RelativePath "C:\labview-icon-editor" -AbsolutePathScripts "C:\labview-icon-editor\pipeline\scripts"
    ```
-
-You need to have LabVIEW 2021 32 and 64 bits installed, as well as installing G-CLI for both 32 and 64 bit versions.
 
 ## 4 - Finish the feature
 
