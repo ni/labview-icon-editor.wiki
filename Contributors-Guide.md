@@ -56,11 +56,9 @@ While you have the feature branch from your fork checked out, create a new branc
 
 ## 3 - Build baseline VI Package
 
-First step before modifying the icon editor source, is to ensure that your system is on a state that it can perform the tasks of running the unit tests, building 32 and 64 bit packed libraries, and building a VI Package with custom actions that would remove the localhosts.librarypaths token from the LabVIEW INI file to ensure it can be used without conflicting with the source after installing it.
+In order to help us ensure quality, we have standardized the way we build and test the icon editor via a Powershell script.
 
-Since the process is long and prone to human error after having to repeat it multiple times, we are now using Powershell scripts to automate the order of operations. Ensure that you have opened LabVIEW at least once, on both 32 and 64-bit.
-
-The way we test new features on the icon editor is directly on the IDE by installing other versions and reporting bugs to the version numbers, so it is necessary for every developer to have their feature branch on a state where it can build a VI package.
+First step before modifying the icon editor source, is to ensure that your build tools work, since those same tools are the ones that will run on the remote 
 
 Follow these steps to ensure your system is ready to edit the source
 
