@@ -75,13 +75,18 @@ In order to disable the warning, enable the following option on both 32 and 64-b
 
 Tools/Options/Security/Run VI without warning 
 
-Step 3: Open latest pwsh (Powershell), and navigate to 
+Step 3: Open latest pwsh (Powershell) in admin mode, and navigate to 
 
 \labview-icon-editor\pipeline\scripts\
+
+Step 4: Copy the following command into Powershell: 
 
    ```bach
 .\Build.ps1 -RelativePath "C:\labview-icon-editor" -AbsolutePathScripts "C:\labview-icon-editor\pipeline\scripts"
    ```
+Note: Before pressing enter, make sure that you closed LabVIEW and VI Package manager.
+
+A VI package will be created on the builds folder
 
 ## 4 - Finish the feature
 
