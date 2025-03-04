@@ -75,7 +75,7 @@ In order to disable the warning, enable the following option on both 32 and 64-b
 
 Tools/Options/Security/Run VI without warning 
 
-Step 3: Open latest pwsh (Powershell) in admin mode, and navigate to 
+Step 3: Open latest pwsh (Powershell) in admin mode, and navigate to
 
 \labview-icon-editor\pipeline\scripts\
 
