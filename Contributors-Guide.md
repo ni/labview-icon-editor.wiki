@@ -58,9 +58,12 @@ While you have the feature branch from your fork checked out, create a new branc
 
 In order to help us ensure quality, we have standardized the way we build and test the icon editor via a Powershell script.
 
-First step before modifying the icon editor source, is to ensure that your build tools work, since those same tools are the ones that will run on the remote 
+First step before modifying the icon editor source, is to ensure that your build tools work, since those same tools are the ones that will run on the build agent.  
+See a video on how to do it from scratch following the process described below
 
-Follow these steps to ensure your system is ready to edit the source
+[Installation and verification process](https://github.com/user-attachments/assets/873a4e56-2183-4866-8271-6b82fb093856)
+
+Follow these steps to ensure your system is ready to edit the source.
 
 Step 1: Apply dependencies
 
@@ -88,9 +91,15 @@ Note: Before pressing enter, make sure that you closed LabVIEW and VI Package ma
 
 A VI package will be created on the builds folder
 
+Step 5: Run the script that enables you to edit the source 
+
+   ```bach
+.\Set_Development_Mode.ps1 -RelativePath "C:\labview-icon-editor"
+   ```
+
 ## 4 - Finish the feature
 
-Having finished the previous steps, you now know you are working from a known good system.
+Having finished the previous steps, you now know you are working from a known good system. Once you are finished with your feature, run the build script again in and install it to test your change.
 
 ## 5 - Submit a pull request
 
