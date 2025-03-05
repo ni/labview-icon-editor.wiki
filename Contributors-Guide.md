@@ -99,7 +99,7 @@ Step 5: Run the script that enables you to edit the source
 
 ## 4 - Finish the feature
 
-Having finished the previous steps, you now know you are working from a known good system. Once you are finished with your feature, run the build script again in and install it to test your change.
+Having finished the previous steps, you now know you are working from a known good system that can distribute a copy of your version of the icon editor. Once you are finished with your feature, run the build script again in and install the VI package to test your change.
 
 ## 5 - Submit a pull request
 
