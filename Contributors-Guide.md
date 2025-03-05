@@ -72,7 +72,7 @@ Step 1: Apply dependencies
 
 Step 2: Disable security warnings for "Run When Opened" VIs
 
-The alternative to this step is to wait for the popup to occurr, and acknowledge it, this way it gets added to the list of "allowed" VIs. Although this would require you to manually acknowledge the process initially, which takes around 1.5 hours.
+The alternative to this step is to wait for the popup to occurr, and acknowledge it, this way it gets added to the list of "allowed" VIs. Although this would require you to manually acknowledge the process initially for the VIs to be added to the AllowedList.
 
 In order to disable the warning, enable the following option on both 32 and 64-bit LV2021: 
 
