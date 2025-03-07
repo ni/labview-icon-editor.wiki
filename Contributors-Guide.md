@@ -39,7 +39,8 @@ Upstream refers to the original repo, and origin refers to your personal copy of
 Copy and paste the following git command on your git terminal.
 
    ```bach
-   git remote add upstream https://github.com/ni/labview-icon-editor
+git remote add upstream https://github.com/ni/labview-icon-editor
+git fetch upstream   
    ```
 
 ### 2.2 - Checkout feature branch
