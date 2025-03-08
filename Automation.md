@@ -31,9 +31,11 @@ This change when made manually can take you ~15 minutes, and requires due dilige
 
 ### Activity #2: **Testing** the Icon Editor
 
-We use VI Packages in order to distribute the latest changes, and to collect bugs in a way that can trace back to a specific version, and tracked properly through GitHub issues. For this, a [GitHub action run](https://github.com/ni/labview-icon-editor/actions/runs/13741632917) is accesible for collaborators to download and install on their systems.
+We use VI Packages in order to distribute the latest changes, and to collect bugs in a way that can trace back to a specific version, and tracked properly through GitHub issues. 
 
-![image](https://github.com/user-attachments/assets/e498972c-54ea-49a9-adf4-6420e26a552d)
+<img width="345" alt="image" src="https://github.com/user-attachments/assets/9c279b4e-7899-4a00-a3fd-c3ba185130b2" />
+
+A [GitHub action run](https://github.com/ni/labview-icon-editor/actions/runs/13741632917) holds the VI Package for collaborators to install and test the change
 
 # 
 
