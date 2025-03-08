@@ -7,21 +7,47 @@
 
 # Introduction
 
-There are 2 activities made by collaborators: testing, and developing the icon editor.
+There are 2 activities made by collaborators: **TESTING**, and **EDITING** the icon editor.
 
-# Activity #1: **Developing the icon editor**
+## Activity #1: **Editing the Icon Editor Source**
 
-Developing the Icon Editor requires unique tokens set on LabVIEW.ini for both 32 and 64-bit LabVIEW 2021, as well as manually moving files from vi.lib for 32 and 64-bit. These are 4 changes you will need to do every time you wish to be able to edit the source code and build a VI Package (plus running the VI Package build spec manually).
+Editing the Icon Editor Source requires some setup steps in order to enable you to edit the source. These steps would disable your setup from being able to test your change on your IDE unless you revert them.
 
-These 4 changes will have to be reverted every time you wish to install the VI Package, unless you have an additional setup that hasn't been altered. There is a possibility that human error can affect the results, so you need to be careful on making sure that LabVIEW was restarted in order to reload the token, amongst other possible error cases you will be faced with after having to do it dozens of times.
+1. Setting a token on LabVIEW.ini for both 32 and 64-bit LabVIEW 2021
+2. Manually moving files to/from vi.lib for 32 and 64-bitLabVIEW 2021
+3. Making extra-sure you restart LabVIEW, every time.
 
-This process can take you anywhere from 2 to 3 minutes when done manually.
+If you rely on making all the changes manually, creating a VI Package with your changes for others to test regardless of LabVIEW bit-ness can take you anywhere from 30 to 45 minutes based on my personal experience, and requires a strict order of operations.
 
-# How GitHub actions improve the Icon Editor's "developer experience"
+## Activity #2: **Testing the icon editor**
 
-Powershell scripts used by the GitHub actions are tasked with enforcing the order of operations for enabling the setup to open and edit the source, running unit tests, build a VI package, and reverting the setup back to its original state.
+Testing the icon editor requires a developer to revert the changes made to edit the source.
 
-This allows you to switch between developing your change, to testing it. Allowing a developer to squeeze more testing iterations in between its development adventure without the headache of having to troubleshoot because he isn't sure that he followed the order of operations on how to revert development mode.
+ A [GitHub action run](https://github.com/ni/labview-icon-editor/actions/runs/13741632917) will contain a VI Package that can install the modified version of the Icon Editor with the latest changes for you to test.
 
-[See the following example of a GitHub action run that built the icon editor i did on my fork and a VM i had laying around](https://github.com/svelderrainruiz/labview-icon-editor/actions/runs/13740925121).  I followed the instructions on how to setup my runner, and applied them on a VM.
+See picture below highlighting in yellow where the VI Package can be found.
+
+![image](https://github.com/user-attachments/assets/e498972c-54ea-49a9-adf4-6420e26a552d)
+
+# How GitHub actions improve the Icon Editor's developer experience
+
+You can use the GitHub actions from your fork by configuring your setup as a runner. This would allow you to use the Powershell scripts used by the GitHub actions tasked with enforcing the order of operations that enables a setup to perform any of the following operations on demand: 
+
+<img width="254" alt="image" src="https://github.com/user-attachments/assets/1b17801b-d136-4507-9e76-7b430d26446c" />
+
+1. [Make changes to vi.lib and LabVIEW.ini for LabVIEW 2021 32 and 64-bit to allow editing the source](https://github.com/ni/labview-icon-editor/actions/workflows/enable-runner-development-mode.yml) 
+2. [Run unit tests (requires to be on development mode)](https://github.com/ni/labview-icon-editor/actions/workflows/run-unit-tests.yml)
+3. [Building 32 and 64 bit PPL for LabVIEW 2021 64 bit and creating a VI Package](https://github.com/ni/labview-icon-editor/actions/workflows/build-vi-package.yml)
+4. [Revert changes made to vi.lib and LabVIEW.ini for LabVIEW 2021 32 and 64-bit](https://github.com/ni/labview-icon-editor/actions/workflows/disable-runner-development-mode.yml) 
+
+Main advantages a collaborator has for using the GitHub actions from this repo on his fork:
+
+1. If a new feature may require changes on the way integration works. Using a standardized workflow allows collaborators a structured process on how to share changes to integration via submitting a pull request from their fork, which will have already evidence that the integration occurred.
+2. If a build fails on our build server, he can't go into the server and troubleshoot. 
+3. Make collaborators spend less time battling the order of operations of a build, and more time doing actual code. 
+4. You can run the Powershell commands locally, using the GitHub action log to get the syntax. (e.g. if you only want to run unit tests, then you just execute the run_unit_tests.ps1 script on your system, instead of having to wait 10 minutes for a build to finish on our build server).
+
+# How can i use the GitHub action?
+
+
 
