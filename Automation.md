@@ -9,12 +9,19 @@
 
 There are 2 activities made by collaborators: testing, and developing the icon editor.
 
-*development mode* requires unique flags set on the LabVIEW INI's for both 32 and 64 bits, as well as manually moving files from vi.lib for 32 and 64 bits. Those are 4 changes you will need to do every time you want to switch between test, and develop environments.
+# Activity #1: **Developing the icon editor**
 
-*testing mode* would be a normal setup that would be used to install the VI package. No tokens, or moved files from vi.lib like development mode.
+Developing the Icon Editor requires unique tokens set on LabVIEW.ini for both 32 and 64-bit LabVIEW 2021, as well as manually moving files from vi.lib for 32 and 64-bit. These are 4 changes you will need to do every time you wish to be able to edit the source code and build a VI Package (plus running the VI Package build spec manually).
 
-Scope of the GitHub actions on this repo is to assist developers to switch between development and testing mode, as well as to create and publish a VI package onto their own repo for them to distribute.
+These 4 changes will have to be reverted every time you wish to install the VI Package, unless you have an additional setup that hasn't been altered. There is a possibility that human error can affect the results, so you need to be careful on making sure that LabVIEW was restarted in order to reload the token, amongst other possible error cases you will be faced with after having to do it dozens of times.
 
-See the following example of a GitHub action run that built the icon editor. I followed the instructions on how to setup my runner, and applied them on a VM.
+This process can take you anywhere from 2 to 3 minutes when done manually.
 
-### Test and build the icon editor on a runner
+# How GitHub actions improve the Icon Editor's "developer experience"
+
+Powershell scripts used by the GitHub actions are tasked with enforcing the order of operations for enabling the setup to open and edit the source, running unit tests, build a VI package, and reverting the setup back to its original state.
+
+This allows you to switch between developing your change, to testing it. Allowing a developer to squeeze more testing iterations in between its development adventure without the headache of having to troubleshoot because he isn't sure that he followed the order of operations on how to revert development mode.
+
+[See the following example of a GitHub action run that built the icon editor i did on my fork and a VM i had laying around](https://github.com/svelderrainruiz/labview-icon-editor/actions/runs/13740925121).  I followed the instructions on how to setup my runner, and applied them on a VM.
+
