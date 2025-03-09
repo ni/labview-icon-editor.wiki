@@ -137,9 +137,11 @@ Follow these steps **exclusively on Windows** (latest version recommended):
    - This typically involves downloading the runner app, configuring a directory, and registering it with your repository.
 5. **Set Environment & Repository Variables**  
    - **In GlobalBuildEnv**:  
+
      ```bach
      ICON_BUILD_INFO
      ```
+
      ```bach
      {
        "major": 1,
@@ -148,16 +150,20 @@ Follow these steps **exclusively on Windows** (latest version recommended):
        "buildCounter": 0
      }
      ```
+
    - **At the Repository Level**:  
+
      ```bach
      AGENTWORKINGFOLDER
      ```
+
      ```bach
      C:\actions-runner\_work\labview-icon-editor\labview-icon-editor
      ```
-6. **Confirm LabVIEW 2021 and NI Package Manager**  
-   - Ensure both 32-bit and 64-bit LabVIEW 2021 are installed.  
-   - NI Package Manager is required if you build or install packages locally.
+
+6. **Confirm LabVIEW 2021 SP1 and NI Package Manager**  
+   - Ensure LabVIEW 2021 SP1 32-bit and 64-bit are installed.
+   - Apply VIPC located on Tooling\deployment\Dependencies.vipc on 32 and 64 bit LabVIEW 2021 SP1  
 
 ---
 
