@@ -21,7 +21,7 @@ This document explains how to automate building, testing, and packaging the **La
 - **Run builds and tests** consistently across multiple developers or machines.  
 - **Produce shareable VI Packages** that track and distribute changes for easier testing.
 
-> **Prerequisites**: See the main repository’s [README.md](https://github.com/ni/labview-icon-editor#) for required software (LabVIEW 2021, NI Package Manager, etc.) and any additional environment details.
+> **Prerequisites**: See the main repository’s [README.md](https://github.com/ni/labview-icon-editor#) for required software and any additional environment details.
 
 ---
 
