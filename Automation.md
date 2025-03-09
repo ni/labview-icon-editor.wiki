@@ -41,7 +41,6 @@ A [GitHub action run](https://github.com/ni/labview-icon-editor/actions/runs/137
 
 GitHub actions can be run by anyone with a GitHub account, given that the prerequisited described from the Readme.md on LabVIEW versions and dependencies are met first.
 
-
 ## List GitHub actions
 
 1. [Build VI Package](https://github.com/ni/labview-icon-editor/actions/workflows/build-vi-package.yml) : Builds 32 and 64 bit Packed Project Libraries for LabVIEW 2021, and creates a VI Package. (~15 minutes to execute)
@@ -53,6 +52,8 @@ GitHub actions can be run by anyone with a GitHub account, given that the prereq
 <img width="254" alt="image" src="https://github.com/user-attachments/assets/1b17801b-d136-4507-9e76-7b430d26446c" />
 
 # How to use the Icon Editor GitHub Actions
+
+https://github.com/user-attachments/assets/97601baa-2c6d-4388-9e9d-7b59df666569
 
 1. Install powershell
 https://github.com/PowerShell/PowerShell/releases/download/v7.5.0/PowerShell-7.5.0-win-x64.msi
