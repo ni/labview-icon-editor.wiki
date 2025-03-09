@@ -15,7 +15,7 @@
 <a name="introduction"></a>
 ## Introduction
 
-This document explains how to automate building, testing, and packaging the **LabVIEW Icon Editor** for **LabVIEW 2021 (32-bit and 64-bit)** on **Windows** using **GitHub Actions**. By hosting these actions **locally** (i.e., on a self-hosted runner), you can:
+This document explains how to automate building, testing, and packaging the **LabVIEW Icon Editor** on **Windows** using **GitHub Actions**. By hosting these actions **locally** (i.e., on a self-hosted runner), you can:
 
 - **Minimize manual tasks** such as editing `vi.lib` or toggling `LabVIEW.ini` settings.  
 - **Run builds and tests** consistently across multiple developers or machines.  
