@@ -67,7 +67,7 @@ https://github.com/git-for-windows/git/releases/download/v2.48.1.windows.1/Git-2
 1. Add a variable to GlobalBuildEnv
 
    ```bach
-   ICON_BUILD_INFO with value 
+   ICON_BUILD_INFO
    ```
 
 1. Assign it the the following value
