@@ -189,7 +189,7 @@ Once the runner is configured:
    - Revert your environment by running **Disable Runner Development Mode**.  
    - This ensures a “clean” LabVIEW environment for testing the newly built VI Package.
 
-Afterward, download the artifact from the Build VI Package run and install it via NI Package Manager or another preferred method.
+Afterward, download the artifact from the Build VI Package run and install it via VI Package Manager, ensuring to run VI Package manager on with Admin rights.
 
 ---
 
