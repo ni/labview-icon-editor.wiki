@@ -95,7 +95,7 @@ https://github.com/git-for-windows/git/releases/download/v2.48.1.windows.1/Git-2
 
 1. Navigate to the GitHub action that sets your system into development mode and run the workflow manually
 
-If your wofkflow fails and there is no real explanation. Try restarting your system first. This behaviour can happen when you did a manual cancellation via the GitHub action.
+    If your wofkflow fails and there is no real explanation. Try restarting your system first. This behaviour can happen when you did a manual cancellation via the GitHub action.
 
 1. Navigate to the GitHub action that runs unit tests and run the workflow manually
 
