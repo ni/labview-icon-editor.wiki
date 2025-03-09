@@ -21,35 +21,55 @@ There are **2 main activities** made by collaborators: **TESTING**, and **DEVELO
 
 ### Activity #1: **Developing** the Icon Editor
 
-Editing the Icon Editor source requires changes to your setup that would render it useless to test your change without reverting the changes first. As described on the Readme.md, i am briefly mentioning the steps just to get a grasp on how repetitive and tedious they can get when they have to be made and reverted 10 times per hour in order to test 10 changes individually.
+Editing the Icon Editor source requires changes to your setup that would render it useless to test your change without reverting the changes first. As described on the Readme.md, i am briefly mentioning the steps just to get a grasp on how repetitive and tedious these steps can get when they have to be made and reverted 10 times per hour in order to test 10 changes individually.
 
 1. Setting a token on LabVIEW.ini for both 32 and 64-bit LabVIEW 2021
-2. Manually moving files to/from vi.lib for 32 and 64-bitLabVIEW 2021
-3. Making extra-sure you restart LabVIEW, every time.
+1. Manually moving files to/from vi.lib for 32 and 64-bitLabVIEW 2021
+1. Making extra-sure you restart LabVIEW, every time.
 
-This change when made manually can take you ~15 minutes, and requires due diligence especially when made repeatedly by having to constantly revert these changes to test the modified version on the LabVIEW IDE.
+This change when made manually can take you ~15 minutes, and requires due diligence especially when having to constantly revert these changes to test the modified version on the LabVIEW IDE.
 
 ### Activity #2: **Testing** the Icon Editor
 
-We use VI Packages in order to distribute the latest changes, and to collect bugs in a way that can trace back to a specific version, and tracked properly through GitHub issues. 
+We use VI Packages in order to track changes made to the icon editor, and to collect bugs via GitHub issues in a way that can trace the issue back to a specific VI Package we can reproduce, making our QA easier since we can track that VI Package to a specific place of our timeline of changes.
 
 <img width="345" alt="image" src="https://github.com/user-attachments/assets/9c279b4e-7899-4a00-a3fd-c3ba185130b2" />
 
-A [GitHub action run](https://github.com/ni/labview-icon-editor/actions/runs/13741632917) holds the VI Package for collaborators to install and test the change
+A [GitHub action run](https://github.com/ni/labview-icon-editor/actions/runs/13741632917) holds the VI Package used to track the change across multiple developers and testers.
 
-# 
+# GitHub actions
 
-1. Using a standardized workflow allows collaborators a structure on how to share changes to integration via submitting a pull request from their fork, which will have already evidence that the integration occurred, by looking at the results of the GitHub action run.
-2. If a build fails on our build server, but works on the collaborators fork, the collaborator cannot go into the build server and troubleshoot. This way, the collaborator can validate our build server themselves!
-3. Make collaborators spend less time battling the order of operations of a build, and more time doing actual code. 
-4. You can run the PowerShell commands locally, using the GitHub action log to get the syntax on how the script executed the script (e.g. if you only want to run unit tests, then you just execute the run_unit_tests.ps1 script on your system just as the GitHub action executed it on the logs, instead of having to wait 10 minutes for a build to finish on our build server).
+GitHub actions can be run by anyone with a GitHub account, given that the prerequisited described from the Readme.md on LabVIEW versions and dependencies are met first.
 
-We decided on making our build process for the icon editor public, so that we can benefit from the following advantages of using a standardized workflow across all developers for the icon editor:
 
-1. Using a standardized workflow allows collaborators a structure on how to share changes to integration via submitting a pull request from their fork, which will have already evidence that the integration occurred, by looking at the results of the GitHub action run.
-2. If a build fails on our build server, but works on the collaborators fork, the collaborator cannot go into the build server and troubleshoot. This way, the collaborator can validate our build server themselves!
-3. Make collaborators spend less time battling the order of operations of a build, and more time doing actual code. 
-4. You can run the PowerShell commands locally, using the GitHub action log to get the syntax on how the script executed the script (e.g. if you only want to run unit tests, then you just execute the run_unit_tests.ps1 script on your system just as the GitHub action executed it on the logs, instead of having to wait 10 minutes for a build to finish on our build server).
+## List GitHub actions
+
+1. [Build VI Package](https://github.com/ni/labview-icon-editor/actions/workflows/build-vi-package.yml) : Builds 32 and 64 bit Packed Project Libraries for LabVIEW 2021, and creates a VI Package. (~15 minutes to execute)
+1. [Disable runner development mode](https://github.com/ni/labview-icon-editor/actions/workflows/disable-runner-development-mode.yml) : Reverts changes made to vi.lib and LabVIEW.ini for LabVIEW 2021 32 and 64-bit. (~2 minutes to execute)
+
+1. [Enable runner development mode](https://github.com/ni/labview-icon-editor/actions/workflows/enable-runner-development-mode.yml) : Make changes to vi.lib and LabVIEW.ini for LabVIEW 2021 32 and 64-bit to allow editing the source. (~2 minutes to execute)
+1. [Run unit tests](https://github.com/ni/labview-icon-editor/actions/workflows/run-unit-tests.yml) : Runs the unit tests. This requires for the runner to be set on development mode first or the test will fail. (~5 minutes to execute)
+
+<img width="254" alt="image" src="https://github.com/user-attachments/assets/1b17801b-d136-4507-9e76-7b430d26446c" />
+
+# How to use the Icon Editor GitHub Actions
+
+1. Install powershell
+https://github.com/PowerShell/PowerShell/releases/download/v7.5.0/PowerShell-7.5.0-win-x64.msi
+
+1. Download and install git
+https://github.com/git-for-windows/git/releases/download/v2.48.1.windows.1/Git-2.48.1-64-bit.exe
+
+1. Restart your system
+
+1. Open your fork, and follow the instructions on how to setup a runner.
+
+
+
+
+ 
+
+
 
 
 
