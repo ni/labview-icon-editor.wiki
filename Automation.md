@@ -204,11 +204,11 @@ Here is an example of how you might **develop, test, package, and install** a ch
    - Restore a normal LabVIEW environment configuration.
 6. **Install and Validate**  
    - Download the VI Package artifact from the workflow run.  
+   - Open VI Package manager in admin mode
    - Install it locally.  
    - Launch LabVIEW to confirm the UI color change or other modifications.
 
 **Video Demonstration**  
-[![Developer Experience Video](https://github.com/user-attachments/assets/97601baa-2c6d-4388-9e9d-7b59df666569)](https://github.com/user-attachments/assets/97601baa-2c6d-4388-9e9d-7b59df666569)
 
 ---
 
