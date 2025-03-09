@@ -1,13 +1,13 @@
 # LabVIEW Icon Editor GitHub Actions (Local Setup Guide)
 
-1. [Introduction](#introduction)
-2. [Quickstart](#quickstart)
-3. [Detailed Guide](#detailed-guide)
-   1. [Development vs. Testing](#development-vs-testing)
-   2. [Available GitHub Actions](#available-github-actions)
-   3. [Setting Up a Self-Hosted Runner](#setting-up-a-self-hosted-runner)
-   4. [Running the Actions Locally](#running-the-actions-locally)
-   5. [Example Developer Workflow](#example-developer-workflow)
+1. [Introduction](#introduction)  
+2. [Quickstart](#quickstart)  
+3. [Detailed Guide](#detailed-guide)  
+   1. [Development vs. Testing](#development-vs-testing)  
+   2. [Available GitHub Actions](#available-github-actions)  
+   3. [Setting Up a Self-Hosted Runner](#setting-up-a-self-hosted-runner)  
+   4. [Running the Actions Locally](#running-the-actions-locally)  
+   5. [Example Developer Workflow](#example-developer-workflow)  
 4. [Next Steps](#next-steps)
 
 ---
@@ -17,8 +17,8 @@
 
 This document explains how to automate building, testing, and packaging the **LabVIEW Icon Editor** for **LabVIEW 2021 (32-bit and 64-bit)** on **Windows** using **GitHub Actions**. By hosting these actions **locally** (i.e., on a self-hosted runner), you can:
 
-- **Minimize manual tasks** like editing `vi.lib` or toggling `LabVIEW.ini` settings.
-- **Run builds and tests** consistently across multiple developers or machines.
+- **Minimize manual tasks** like editing `vi.lib` or toggling `LabVIEW.ini` settings.  
+- **Run builds and tests** consistently across multiple developers or machines.  
 - **Produce shareable VI Packages** that track and distribute changes for easy testing.
 
 > **Prerequisites**: See the main repository’s [README.md](../README.md) for required software (LabVIEW 2021, NI Package Manager, etc.) and any additional environment details.
@@ -28,28 +28,37 @@ This document explains how to automate building, testing, and packaging the **La
 <a name="quickstart"></a>
 ## Quickstart
 
-**For experienced users**, here’s a short, high-level set of steps:
+**For experienced users**, here’s a brief overview:
 
 1. **Install PowerShell & Git**  
    - [PowerShell Latest Release](https://github.com/PowerShell/PowerShell/releases/latest)  
    - [Git for Windows Latest Release](https://github.com/git-for-windows/git/releases/latest)
 2. **Restart Windows**  
    - Ensures environment variables are properly set.
-3. **Configure Self-Hosted Runner** in your fork’s **Settings > Actions > Runners**.
+3. **Configure a Self-Hosted Runner** in your fork’s **Settings > Actions > Runners**.
 4. **Add Required Repository Variables**  
-   - `ICON_BUILD_INFO`:  
-     ```json
+
+   - In the **GlobalBuildEnv** environment, create a variable named:
+     \`\`\`
+     ICON_BUILD_INFO
+     \`\`\`
+   - Use the following JSON **value**:
+     \`\`\`json
      {
        "major": 1,
        "minor": 0,
        "patch": 0,
        "buildCounter": 0
      }
-     ```  
-   - `AGENTWORKINGFOLDER`:  
-     ```
+     \`\`\`
+   - Also add:
+     \`\`\`
+     AGENTWORKINGFOLDER
+     \`\`\`
+     with a value of:
+     \`\`\`
      C:\actions-runner\_work\labview-icon-editor\labview-icon-editor
-     ```
+     \`\`\`
 5. **Enable Development Mode**  
    - Manually run the “Enable Runner Development Mode” workflow.
 6. **Run Unit Tests**, then **Build VI Package**  
@@ -63,7 +72,7 @@ This document explains how to automate building, testing, and packaging the **La
 <a name="detailed-guide"></a>
 ## Detailed Guide
 
-The following sections offer **step-by-step** instructions and additional context.
+The following sections provide **step-by-step** instructions with more context.
 
 <a name="development-vs-testing"></a>
 ### 1. Development vs. Testing
@@ -86,7 +95,7 @@ A [GitHub action run](https://github.com/ni/labview-icon-editor/actions/runs/137
 <a name="available-github-actions"></a>
 ### 2. Available GitHub Actions
 
-Below are the main workflows you can trigger from your fork. Make sure you meet all prerequisites referenced in the repository’s README before using them.
+Below are the main workflows you can trigger from your fork. Ensure you meet all prerequisites referenced in the repository’s README.
 
 - **Build VI Package**  
   - Creates 32-bit and 64-bit **Packed Project Libraries** for LabVIEW 2021.  
@@ -124,24 +133,34 @@ Follow these steps **only on Windows** (latest version recommended):
    - In your forked repo, go to **Settings > Actions > Runners**.  
    - Click **New self-hosted runner** and follow GitHub’s on-screen instructions.  
    - This typically involves downloading the runner app, configuring a folder, and registering it with your repository.
-5. **Configure Repository Variables**  
-   Go to **Settings > Secrets and variables > Actions**.  
-   - **`ICON_BUILD_INFO`**:  
-     ```json
+5. **Set Environment Variables in GlobalBuildEnv**  
+   Go to **Settings > Secrets and variables > Actions** and create variables in the **GlobalBuildEnv** environment:
+
+   - **Variable Name** (copy from the code block below):
+     \`\`\`
+     ICON_BUILD_INFO
+     \`\`\`
+   - **Value**:
+     \`\`\`json
      {
        "major": 1,
        "minor": 0,
        "patch": 0,
        "buildCounter": 0
      }
-     ```  
-   - **`AGENTWORKINGFOLDER`**:  
-     ```
+     \`\`\`
+
+   - **Variable Name**:
+     \`\`\`
+     AGENTWORKINGFOLDER
+     \`\`\`
+   - **Value**:
+     \`\`\`
      C:\actions-runner\_work\labview-icon-editor\labview-icon-editor
-     ```
+     \`\`\`
 6. **Confirm LabVIEW 2021 and NI Package Manager**  
    - Ensure both 32-bit and 64-bit LabVIEW 2021 are installed on this machine.  
-   - NI Package Manager must be installed if you intend to build and test packages locally.
+   - NI Package Manager must be installed if you plan to build, test, or install packages locally.
 
 ---
 
@@ -153,7 +172,7 @@ Once your runner is configured, you can manually trigger actions:
 1. **Enable Runner Development Mode**  
    - Go to **Actions** in your fork.  
    - Select **Enable Runner Development Mode** and click **Run workflow**.  
-   - If it fails on the first try (often an initialization hiccup), run it again.
+   - If it fails on the first try, re-run it.
 
 2. **Run Unit Tests**  
    - With development mode enabled, select **Run Unit Tests**.  
@@ -167,7 +186,7 @@ Once your runner is configured, you can manually trigger actions:
    - Revert your environment to a normal state by running **Disable Runner Development Mode**.  
    - This is critical if you want to test the newly built VI Package in a clean LabVIEW environment.
 
-At this point, you can **download the artifact** from the Build VI Package run and install it via NI Package Manager or any other method you prefer.
+At this point, you can **download the artifact** from the “Build VI Package” run and install it via NI Package Manager (or another method).
 
 ---
 
@@ -210,4 +229,4 @@ Below is a concise example of how you might **develop, test, package, and then i
 
 ---
 
-**Last updated:** Month DD, YYYY  
+**Last updated:** Month DD, YYYY
