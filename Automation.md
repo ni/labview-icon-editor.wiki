@@ -84,7 +84,7 @@ https://github.com/git-for-windows/git/releases/download/v2.48.1.windows.1/Git-2
 1. Add a repository variable called:
 
    ```bach
-    AGENTWORKINGFOLDER 
+   AGENTWORKINGFOLDER
    ```
 
 1. Assign it the the following value
