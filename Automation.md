@@ -64,10 +64,36 @@ https://github.com/git-for-windows/git/releases/download/v2.48.1.windows.1/Git-2
 
 1. Open your fork, and follow the instructions on how to setup a runner.
 
+1. Add a variable to GlobalBuildEnv
 
+   ```bach
+   ICON_BUILD_INFO with value 
+   ```
 
+1. Assign it the the following value
 
- 
+    ```bach
+    {
+      "major": 1,
+      "minor": 0,
+      "patch": 0,
+      "buildCounter": 0
+    }
+   ```
+
+1. Add a repository variable called:
+
+   ```bach
+    AGENTWORKINGFOLDER 
+   ```
+
+1. Assign it the the following value
+
+    ```bach
+    C:\actions-runner\_work\labview-icon-editor\labview-icon-editor
+   ```
+
+ At this stage, you can run wofkflows that can improve your developer experience when working on the source of the icon editor by not having to focus on repetitive tasks, and spending all of your time doing actual code.
 
 
 
