@@ -101,7 +101,7 @@ https://github.com/git-for-windows/git/releases/download/v2.48.1.windows.1/Git-2
 
 1. Navigate to the GitHub action that builds everything and run the workflow manually.
 
- At this stage, you can use GitHub actions to perform any tasks that our build agents can do.
+ *At this stage, you can use GitHub actions to perform any tasks that our build agents can do.*
 
 ## Example: Developer experience of making and distributing a change to the icon editor.
 
