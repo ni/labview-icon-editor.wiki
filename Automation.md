@@ -95,9 +95,7 @@ https://github.com/git-for-windows/git/releases/download/v2.48.1.windows.1/Git-2
 
 1. Navigate to the GitHub action that sets your system into development mode and run the workflow manually
 
-    This worklflow is expected to fail on first execution, that is because maybe one LabVIEW execution was open or if one LabVIEW bitness already had been modified.
-    
-    Run the workflow again, and it will pass.
+    This worklflow is expected to fail on first execution. If it does, run it again, and it will keep executing correctly.
 
 1. Navigate to the GitHub action that runs unit tests and run the workflow manually
 
