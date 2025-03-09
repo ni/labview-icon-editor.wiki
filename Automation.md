@@ -93,7 +93,26 @@ https://github.com/git-for-windows/git/releases/download/v2.48.1.windows.1/Git-2
     C:\actions-runner\_work\labview-icon-editor\labview-icon-editor
    ```
 
- At this stage, you can run wofkflows that can improve your developer experience when working on the source of the icon editor by not having to focus on repetitive tasks, and spending all of your time doing actual code.
+1. Navigate to the GitHub action that sets your system into development mode and run the workflow manually
+
+If your wofkflow fails and there is no real explanation. Try restarting your system first. This behaviour can happen when you did a manual cancellation via the GitHub action.
+
+1. Navigate to the GitHub action that runs unit tests and run the workflow manually
+
+1. Navigate to the GitHub action that builds everything and run the workflow manually.
+
+ At this stage, you can use GitHub actions to perform any tasks that our build agents can do.
+
+## Example: Developer experience of making and distributing a change to the icon editor.
+
+Following video shows how a developer changes the colour of the icon editor from gray to green, and how he used his GitHub action on his own self-hosted runner to create a VI Package. 
+
+He then reverts development mode using the GitHub action, installs the VI Package posted on the artifact, and saw how his LabVIEW IDE changes color from gray to green.
+
+
+
+
+
 
 
 
