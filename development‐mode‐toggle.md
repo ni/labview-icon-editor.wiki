@@ -9,10 +9,11 @@ In LabVIEW-centric projects, “development mode” usually refers to a runner s
 
 ### Purpose of This Workflow
 - Makes it easy for collaborators to set a **self-hosted runner** (their own machine or a shared one) to a special “development” state without manually toggling environment variables or editing configurations.
-- Can be triggered manually (via workflow_dispatch) or from other workflows (via workflow_call).
+- Can be triggered manually (via `workflow_dispatch`) or from other workflows (via `workflow_call`).
 - Lets you quickly switch back to a **testable** state when you’re done coding so you can run LabVIEW tests or build the final VI package.
+- Allows collaborators to **experiment with or update the order of operations** in the underlying PowerShell scripts on their own fork, then propose those changes via pull requests.
 
-Note: Contributors who fork this repository can keep their local copy of `.github/workflows/toggle-dev-mode.yml` up to date by frequently pulling changes from the upstream repository. That way, any improvements or new steps added to the dev mode scripts will propagate to each collaborator’s fork.
+**Note**: Contributors who fork this repository can keep their local copy of `.github/workflows/toggle-dev-mode.yml` and its associated PowerShell scripts up to date by frequently pulling changes from the upstream repository. Likewise, if they make improvements to the scripts in their fork, they can open a pull request to merge those improvements back upstream.
 
 ## 2. Usage
 
@@ -101,6 +102,8 @@ If a collaborator forked your original repo, they might keep the workflow in the
 
 Here, you might see something like `githubuser/labview-icon-editor-fork/.github/workflows/toggle-dev-mode.yml@feature-xyz`. Again, you pass the `mode` input as needed. Whenever upstream changes are made to the scripts, the fork owner can **pull** to update their local `.github/workflows/toggle-dev-mode.yml` file.
 
+---
+
 ## 4. Customization
 
 All “dev mode” logic resides in two PowerShell scripts:
@@ -108,15 +111,22 @@ All “dev mode” logic resides in two PowerShell scripts:
 - **`Set_Development_Mode.ps1`** – Called when mode is `enable`.
 - **`RevertDevelopmentMode.ps1`** – Called when mode is `disable`.
 
-These scripts currently do things like update environment variables, configure LabVIEW paths, or install certain dependencies. **To change** how “dev mode” behaves (e.g., which toolkits to load), **edit those scripts** directly. For example:
+These scripts currently do things like update environment variables, configure LabVIEW paths, or install certain dependencies. **To change** how “dev mode” behaves (e.g., which toolkits to load or the order of operations performed), **edit those scripts** directly. For example:
 
     # Inside Set_Development_Mode.ps1
     Set-Item -Path 'Env:EXAMPLE_VAR' -Value 'Dev-Mode-Enabled'
 
-Keep in mind:
+### Pull Requests with Script Updates
+Collaborators are free to:
+1. **Modify** `Set_Development_Mode.ps1` or `RevertDevelopmentMode.ps1` on their forks.
+2. **Enable dev mode** on their self-hosted runner (via their fork), capturing the GitHub Actions logs as proof that their changes worked as intended.
+3. **Open a Pull Request** to merge these script changes back into the upstream repository, referencing the successful action logs as additional evidence.
 
+Keep in mind:
 - **LabVIEW 2021 SP1** (32-bit and/or 64-bit) must be installed on your runner.
 - If your dev mode changes should propagate to all contributors, push them to the upstream repo; collaborators can then pull them into their forks.
+
+---
 
 ## 5. Troubleshooting
 
@@ -134,6 +144,8 @@ Keep in mind:
 4. **Additional Resources**
    - Refer to your README.md for details on setting up your runner (LabVIEW requirements, etc.).
    - GitHub Docs: https://docs.github.com/en/actions/using-workflows/reusing-workflows#calling-a-reusable-workflow
+
+---
 
 ## 6. Consultation & Iteration
 
