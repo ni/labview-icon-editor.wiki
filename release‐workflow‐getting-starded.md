@@ -1,251 +1,148 @@
-# **LabVIEW Icon Editor CI/CD Workflow**
+# **LabVIEW Icon Editor CI/CD Workflow Documentation**
 
-This document provides an **end-to-end explanation** of the **Build VI Package** GitHub Action you see in `.github/workflows/build-vi-package.yml`. It uses **semantic versioning** (Major/Minor/Patch), a **global build number** derived from existing Git tags, and **automatic** creation of GitHub releases. The action also accommodates **fork** usage by disabling GPG signing if it isn’t running on the official repo (`ni/labview-icon-editor`).
+This document provides everything you need to understand, configure, and troubleshoot the **Build VI Package** GitHub Action for the **LabVIEW Icon Editor**. It covers **why** we use semantic versioning, **how** the build number is calculated, **what** happens on a fork, and **step-by-step instructions** for various usage scenarios.
 
 ---
 
 ## **Table of Contents**
 
-1. [Overview](#overview)  
-2. [How It Works](#how-it-works)  
-   - [Major/Minor/Patch Bumping](#bumping)  
-   - [Global Build Number by Tag Counting](#build-number)  
-   - [Release vs. Hotfix](#release-vs-hotfix)  
-   - [GPG Signing on Forks](#gpg-signing-on-forks)  
-3. [Workflow File Breakdown](#workflow-file-breakdown)  
-4. [Usage & Common Scenarios](#usage--common-scenarios)  
-   - [For Maintainers](#for-maintainers)  
-   - [For Forks](#for-forks)  
-5. [Troubleshooting & Tips](#troubleshooting--tips)
+1. [Introduction](#introduction)  
+2. [Getting Started](#getting-started)  
+3. [Detailed Technical Section](#detailed-technical-section)  
+   - [How the Workflow Operates](#workflow-overview)  
+   - [Version Bumping Logic](#version-bumping-logic)  
+   - [Global Build Number & Tagging](#global-build-number--tagging)  
+   - [Fork Handling and GPG Signing](#fork-handling-and-gpg-signing)  
+4. [Troubleshooting](#troubleshooting)  
+5. [FAQ](#faq)
 
 ---
 
-<a name="overview"></a>
-## **1. Overview**
+<a name="introduction"></a>
+## **1. Introduction**
 
-The **Build VI Package** workflow automates:
+The **Build VI Package** GitHub Action provides a **continuous integration** (CI) and **release pipeline** for the **LabVIEW Icon Editor** project. Key highlights:
 
-- **Semantic Versioning** of the LabVIEW Icon Editor builds:
-  - **Pull Request Labels** (`major`, `minor`, `patch`) control which version field to increment.
-  - If no label is present (or a direct push), it defaults to a **Patch** bump.
-- **Global Build Number** is computed by **counting existing tags** that match `v*.*.*-build*`.
-- **Tag & Release** creation. After computing the new version (e.g. `v1.2.4-build10`), it creates a **new Git tag** and a **GitHub Release** referencing that tag.
-- **Pre-Release** logic on `release/*` branches, which adds an `-rc.<N>` suffix (e.g., `v1.2.4-rc.2-build10`).
-- **Fork Handling**: If the repository is a fork, we disable GPG signing for commits and tags (since the fork usually lacks the main repository’s signing keys). This ensures that forked runs don’t fail due to missing GPG configuration.
+- **Semantic Versioning**: We automatically increment Major, Minor, or Patch based on Pull Request labels.  
+- **Global Build Number**: Each release increments a build number by counting how many prior version tags exist.  
+- **Support for Forks**: We temporarily disable GPG signing if you aren’t in the main `ni/labview-icon-editor` repository.  
+- **Pre-Releases** on `release/*` branches and final releases on merges to `main` or hotfix branches.
 
-The workflow runs on:
-- **Push** to `main`, `develop`, `release/*`, `hotfix/*`
-- **Pull Request** to those same branches
-- **Manual `workflow_dispatch`** triggers
+By the end of this guide, you’ll know how to:
+
+1. Label a PR or push a commit to produce a **Major**, **Minor**, or **Patch** version.  
+2. Generate **pre-release** (RC) tags vs. final releases.  
+3. Troubleshoot common issues and adapt the workflow for your own use cases.
 
 ---
 
-<a name="how-it-works"></a>
-## **2. How It Works**
+<a name="getting-started"></a>
+## **2. Getting Started**
 
-<a name="bumping"></a>
-### **2.1 Major/Minor/Patch Bumping**
+Follow these steps to use the Build VI Package Action:
 
-1. **Pull Request Label Detection**  
-   - If a PR is open, the step **Validate version bump label** ensures you have one of: `major`, `minor`, or `patch`.  
-   - Then the step **Determine bump type** sets an output (`bump_type = major/minor/patch`).
+1. **Ensure the Workflow File Exists**  
+   - In your repo, go to `.github/workflows/build-vi-package.yml`. Confirm it has the final PowerShell-based script.  
 
-2. **No PR or No Label?**  
-   - Defaults to **`patch`**. For example, direct pushes to `develop` or `hotfix/*` without a labeled PR result in a patch bump.
+2. **Check Permissions**  
+   - Under **Repository → Settings → Actions**, ensure “Workflow Permissions” are set to “Read and write.” This lets the Action **push tags** and create releases.
 
-3. **Version Calculation**  
-   - The script checks the **previous major, minor, patch** from the last tag.  
-   - Increments the **selected** field; resets lower fields if needed (e.g., major → zero out minor & patch).
+3. **Open a Pull Request**  
+   - If you open a PR, apply a label: `major`, `minor`, or `patch`.  
+   - The workflow tests the build and calculates a version but **doesn’t** push tags or create a release until merge.  
 
-<a name="build-number"></a>
-### **2.2 Global Build Number by Tag Counting**
+4. **Merge**  
+   - If you merge a **release/*** branch, you get a **pre-release** (`-rc.<N>`).  
+   - If you merge into `main` or from `hotfix/*`, you get a **final** release version (no `-rc`).  
 
-1. We list tags matching the pattern: **`v*.*.*-build*`** (like `v1.2.3-build45`).  
-2. **Count** them using a short script, then add **1** to get the new build number.  
-3. Example: If we find 45 tags, the next build is `46`.
-
-This ensures **every** build has a **unique** “Build” sub-version. We do not store build numbers in a file; we simply look at existing tags each time.
-
-<a name="release-vs-hotfix"></a>
-### **2.3 Release vs. Hotfix**
-
-- **`release/*`** branches produce a **pre-release** suffix: `-rc.<N>` (e.g. `v1.2.4-rc.3-build10`).  
-- **`hotfix/*`** or `main` merges produce **final** versions (no `-rc`). If you have an urgent fix, branch off `main` into `hotfix/xxx`, then merge it for a new patch version.
-
-<a name="gpg-signing-on-forks"></a>
-### **2.4 GPG Signing on Forks**
-
-- The step `(A) DISABLE GPG SIGNING IF ON A FORK` checks if `github.repository` is **not** `ni/labview-icon-editor`.  
-- If it’s a fork, we turn off `commit.gpgsign` and `tag.gpgsign` globally.  
-- This prevents failures when the fork tries to sign tags without having the main repo’s GPG keys.  
-- After all steps, we re-enable the user’s original config in step `(B)`.
+5. **Check Artifacts**  
+   - After a successful build, the `.vip` file is uploaded as a GitHub Artifact.  
+   - A GitHub Release is created referencing the new tag.
 
 ---
 
-<a name="workflow-file-breakdown"></a>
-## **3. Workflow File Breakdown**
+<a name="detailed-technical-section"></a>
+## **3. Detailed Technical Section**
 
-### **Top-Level Triggers**
-```yaml
-on:
-  push:
-    branches:
-      - main
-      - develop
-      - release/*
-      - hotfix/*
-  pull_request:
-    branches:
-      - main
-      - develop
-      - release/*
-      - hotfix/*
-  workflow_dispatch:
-```
-- We run on **push** or **pull_request** to the specified branches, plus a manual `workflow_dispatch`.
+Below is the deeper dive into **how** the workflow operates, including the **version bump logic**, **global build numbering**, and special handling for **forks**.
 
-### **Disable GPG on Forks**
-```yaml
-if: ${{ github.repository != 'ni/labview-icon-editor' }}
-```
-- We store the old `commit.gpgsign` and `tag.gpgsign` settings. Then set them to `false`.  
-- On a self-hosted runner for your fork, you won’t fail due to missing GPG keys.
+<a name="workflow-overview"></a>
+### **3.1 How the Workflow Operates**
 
-### **Check out Code**
-```yaml
-- name: Check out code
-  uses: actions/checkout@v3
-  with:
-    fetch-depth: 0  # crucial for tag counting
-```
-- We must do a **full clone** to see all tags for the build number logic.
+- **Triggers**: On push or pull request to `main`, `develop`, `release/*`, or `hotfix/*`. Also on manual `workflow_dispatch`.  
+- **Checkout & Tag Analysis**: We do a **full-depth** clone so we see all tags.  
+- **Label Enforcement** (PR-only): Fails if you haven’t labeled your PR with `major`, `minor`, or `patch`.  
+- **Version Bumping**: If it’s a push without a PR label, we default to `patch`.  
+- **Tag Counting**: We list tags matching `v*.*.*-build*`. That total count + 1 → new build number.  
+- **Create & Push Tag**: If not a PR, we push the new tag and create a GitHub Release.  
 
-### **Validate Labels** (PR only)
-```yaml
-- name: Validate version bump label
-  if: ${{ github.event_name == 'pull_request' }}
-  ...
-```
-- Ensures a valid label exists among `major`, `minor`, `patch`. If not found, it fails the job.
+<a name="version-bumping-logic"></a>
+### **3.2 Version Bumping Logic**
 
-### **Determine Bump Type**
-```yaml
-- name: Determine bump type
-  id: bump_type
-  uses: actions/github-script@v6
-  ...
-```
-- If it’s a PR, we read the label. Otherwise, default `patch`.
+1. **PR with `major` label** → increment Major. Reset Minor, Patch = 0.  
+2. **PR with `minor` label** → increment Minor. Reset Patch = 0.  
+3. **PR with `patch` label** → increment Patch.  
+4. **No label or direct push** → increment Patch by default.  
 
-### **Compute Global Build Number (PowerShell)**
-```powershell
-$allTags = git tag --list 'v*.*.*-build*'
-$tagArray = $allTags -split "`r?`n" | Where-Object { $_ -ne "" }
-$count = $tagArray.Count
-$newBuild = $count + 1
-```
-- Then we store `newBuild` as an output for subsequent steps.
+For example:
+- Current version: `v1.2.3-build45`
+- `major` → `v2.0.0-build46`
+- `minor` → `v1.3.0-build46`
+- `patch` → `v1.2.4-build46`
 
-### **Compute Next SEMVER**
-```powershell
-# parse existing tag => baseMajor, baseMinor, basePatch
-switch ($env:BUMP_TYPE) {
-  'major' { $newMajor++ ; $newMinor=0 ; $newPatch=0 }
-  'minor' { $newMinor++ ; $newPatch=0 }
-  'patch' { $newPatch++ }
-}
-...
-if ($branchName -like 'release/*') {
-  $rcSuffix = "rc.$commitsCount"
-} ...
-```
-- Produces something like: `v1.2.4-rc.3-build10` if it’s a release candidate, or `v1.2.4-build10` if final.
+<a name="global-build-number--tagging"></a>
+### **3.3 Global Build Number & Tagging**
 
-### **Create & Push Tag (skip for PR)**
-```powershell
-$VERSION = "${{ steps.next_version.outputs.VERSION }}"
-git config user.name "github-actions[bot]"
-git config user.email "github-actions[bot]@users.noreply.github.com"
+- **Count Existing Tags** matching `v*.*.*-build*`.  
+- The new build = `(# of matching tags) + 1`.  
+- We append `-build<Number>` to the new version (e.g. `v1.2.4-build46`).  
+- If the branch is `release/*`, we also append `-rc.<N>` (e.g. `v1.2.4-rc.2-build46`).  
+- After computing this version, we do:  
+  ```bash
+  git tag -a $VERSION -m "Auto-tag by CI for $VERSION"
+  git push origin $VERSION
+  ```
+  resulting in a unique tag each time.
 
-git tag -a $VERSION -m "Auto-tag by CI for $VERSION"
-git push origin $VERSION
-```
-- For merges or manual pushes, we create the new tag.
+<a name="fork-handling-and-gpg-signing"></a>
+### **3.4 Fork Handling and GPG Signing**
 
-### **Build the VI Package**
-```powershell
-.\pipeline\scripts\Build.ps1 ...
-```
-- We pass the computed `Major, Minor, Patch, Build` to your build script.
-
-### **Upload Artifact** (the `.vip` file)
-```yaml
-- uses: actions/upload-artifact@v4
-  with:
-    name: ${{ steps.next_version.outputs.VERSION }}
-    path: "builds/VI Package/*.vip"
-```
-- This preserves the build output in the Actions tab.
-
-### **Create GitHub Release** (skip for PR)
-```yaml
-- name: Create GitHub Release
-  if: ${{ success() && github.event_name != 'pull_request' }}
-  uses: actions/github-script@v6
-  ...
-```
-- If the release is `-rc`, we mark it as `prerelease: true`.
-- Otherwise, it’s a final release.
-
-### **Re-enable GPG** (Fork Only)
-- If we changed `commit.gpgsign` or `tag.gpgsign` on the fork, revert them.
+- If `github.repository != 'ni/labview-icon-editor'`, we assume we’re on a **fork**.  
+- We **disable** `commit.gpgsign` and `tag.gpgsign` globally, because the fork can’t sign using the main repo’s GPG keys.  
+- We record the old config so we can restore it after the workflow finishes.
 
 ---
 
-<a name="usage--common-scenarios"></a>
-## **4. Usage & Common Scenarios**
+## **4. Troubleshooting**
 
-<a name="for-maintainers"></a>
-### **4.1 For Maintainers**
+Below are some common issues and how to fix them:
 
-1. **Merging a Feature Branch**  
-   - If you open a PR labeled `minor`, once merged into `develop` or `main`, you get a new tag: e.g. `v1.3.0-build47`.
-2. **Release Branch**  
-   - Branch off `develop` => `release/x.y.z`. Each commit there triggers an **RC** version: e.g. `-rc.1-build48`, `-rc.2-build49`, etc.  
-   - Merge that branch into `main` to finalize the version.
-3. **Hotfix**  
-   - Branch off `main` => `hotfix/bugfix-...`. After merging, you get a final patch version, e.g. `v1.2.4-build50`.
-4. **Check Logs**  
-   - If the script fails at “Create & push tag,” confirm you have `contents: write` permissions and tag pushing isn’t restricted.
-
-<a name="for-forks"></a>
-### **4.2 For Forks**
-
-1. **Fork the Repo**  
-   - The same workflow file runs.  
-2. **GPG**  
-   - The workflow disables GPG signing automatically because you don’t have the main repo’s GPG key.  
-3. **Your Own Tags & Releases**  
-   - The fork’s tag space is separate, so your build number is local to you.  
-   - If you open a PR from your fork to upstream, the **upstream** action runs after merging, creating tags in the main repo.  
-4. **Labeling**  
-   - You can label your fork’s PR to `develop` or `main` in your fork. If you want to merge it upstream, open a PR to the main repo with the label as well.
+1. **“The term 'VERSION=...' is not recognized”**  
+   - That’s a Bash-style variable assignment. Make sure you’re using `$VERSION = "..."` in PowerShell.  
+2. **403 Permission**  
+   - If you see “Resource not accessible by integration,” your token or environment might be restricted. Check “Settings → Actions → Workflow Permissions.”  
+3. **Tag or Release Not Created**  
+   - Possibly you used a Pull Request event. The workflow only tags on push, not PR. Or the step might be skipped if the build failed earlier.  
+4. **Incorrect Build Number**  
+   - If old tags were deleted or forcibly rewritten, the count might shift. Usually keep tags forever to ensure a stable sequence.  
 
 ---
 
-<a name="troubleshooting--tips"></a>
-## **5. Troubleshooting & Tips**
+## **5. FAQ**
 
-1. **Bash vs. PowerShell**  
-   - We use **PowerShell**. If you see an error like `The term 'VERSION=...' is not recognized`, you might have leftover Bash syntax. Make sure to do `$VERSION = "..."`.
-2. **Tag Not Found**  
-   - If you have zero tags yet, the action sets `MAJOR=0, MINOR=0, PATCH=0`, which is fine for initial runs.  
-3. **Tag Count Off**  
-   - Deleting or rewriting tags can cause the build number to skip or revert. Generally, avoid removing old tags.
-4. **Workflow Doesn’t Create Release**  
-   - The final steps skip if it’s a Pull Request. For a “real” release, you must push or merge to `main` (or `hotfix/*`).  
-5. **Manual `workflow_dispatch`**  
-   - If you run the workflow manually, it defaults to `patch` bump.  
-   - You can edit the script if you want an input parameter for major/minor/patch.
+1. **How do I do a Major bump if I forget the label?**  
+   - You can re-run the PR with the correct label or just push a new commit with the `major` label. Otherwise, it defaults to patch.  
 
-With these details, you can fully utilize the Build VI Package workflow, ensuring clear **semantic versioning**, a **monotonically increasing build number**, and smooth merges whether you’re a **maintainer** or using a **fork** of the repository.
+2. **Why do we use `rc.<N>` on `release/*` branches?**  
+   - This indicates a “release candidate.” Each new commit increments `<N>` by counting commits on that branch or from `develop`. Merging to `main` finalizes the version.  
+
+3. **Can I override the build number manually?**  
+   - Not in the default script. If you want, you can add a step to read an input or do extra logic, but the default approach is purely tag-count-based.  
+
+4. **What if I want to skip GPG signing in the main repo?**  
+   - You can adjust or remove the GPG logic. Currently, it’s only disabled for forks.  
+
+5. **If I run `workflow_dispatch` manually, how do I do a major or minor bump?**  
+   - The default script sets patch if no label is found. If you want a UI prompt or different logic, you can edit the “Determine bump type” step to read an input.  
+
+With these guidelines, you have a **clear path** for using, maintaining, and debugging the Build VI Package workflow for LabVIEW Icon Editor.
