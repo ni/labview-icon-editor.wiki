@@ -5,3 +5,4 @@
 * [Development mode toggle](https://github.com/ni/labview-icon-editor/wiki/development-mode-toggle)
 * [Feature requests](https://github.com/ni/labview-icon-editor/wiki/feature-requests)
 * [How to contribute?](https://github.com/ni/labview-icon-editor/wiki/how-to-contribute)
+* [Latest core team meeting minute](https://github.com/ni/labview-icon-editor/wiki/core-team-meeting-minute)
