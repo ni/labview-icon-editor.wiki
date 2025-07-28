@@ -43,7 +43,7 @@
 | Sergio V.           | Fix custom action uninstall/install logic and release 2023 VIPM package                                  | In Progress  | 250724‑006           |
 | Sergio V.           | Share the AI‑generated meeting transcript with team                                                     | Pending      | 250724‑020           |
 | Sergio V.           | Clean up obsolete branches and tags in repo                                                             | To Do        | 250724‑018           |
-| Tim R.              | Investigate and patch copy‑paste‑layers bug (#319) and ≥2 KB‑character bug                                | In Progress  | 250724‑013, 017      |
+| Tim R.              | Investigate and patch copy‑paste‑layers bug (#319) and remove invalid character bug                                | In Progress  | 250724‑013, 017      |
 | John M.             | Respond to issue #319 and assist fix                                                                     | Pending      | 250724‑014           |
 | John M.             | Update README/manual‑install docs once Sergio posts revised dependency steps                              | Pending      | 250724‑019           |
 | Sergio V. & Tim R.  | Move composite CI/CD action to LabVIEW‑Community‑CICD repo and set contributor rights                    | Planned      | 250724‑009, 010      |
@@ -80,7 +80,7 @@
 | 250724‑012  | Agreement: keep CI/CD repo community‑driven, NI welcome to help                    |
 | 250724‑013  | Tim takes ownership of copy‑paste‑layers bug #319                                 |
 | 250724‑014  | John volunteers to assist & respond to reporter                                   |
-| 250724‑017  | Tim investigating ≥2 KB‑character bug                                             |
+| 250724‑017  | Tim investigating remove invalid character bug                                             |
 | 250724‑018  | Need to prune stale branches & tags                                               |
 | 250724‑019  | Manual‑install/README documentation gap                                            |
 | 250724‑020  | Sergio commits to sharing AI transcript                                           |
